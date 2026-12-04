@@ -192,6 +192,12 @@ a:hover {
   text-indent: 0;
 }
 
+/* Captions and notes inside the text are set apart, not run on. */
+.prose > p.caption {
+  text-indent: 0;
+  margin-top: var(--baseline);
+}
+
 .prose blockquote {
   padding-inline-start: var(--space-m);
   border-inline-start: var(--rule);

@@ -6,7 +6,7 @@
  *
  *   <Term id="bend">bend</Term>
  */
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 import Arms from './Arms.astro';
 
 interface Props {
@@ -16,7 +16,9 @@ interface Props {
 const { id } = Astro.props;
 const entry = await getEntry('glossary', id);
 if (!entry) throw new Error(`Glossary term "${id}" not found in src/content/glossary/`);
-const { Content } = await render(entry);
+// Definitions are one or two plain sentences. They're rendered as inline text
+// because this component lives inside a <p>: a nested <p> would end the paragraph.
+const definition = (entry.body ?? '').replace(/\s+/g, ' ').trim();
 const popId = `term-${id}-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
@@ -33,7 +35,7 @@ const popId = `term-${id}-${Math.random().toString(36).slice(2, 7)}`;
     <span class="term-body">
       <span class="term-name smallcaps">{entry.data.term}</span>
       {entry.data.note && <span class="term-note caption muted">{entry.data.note}</span>}
-      <span class="term-def"><Content /></span>
+      <span class="term-def">{definition}</span>
     </span>
   </span></span
 >
@@ -147,7 +149,8 @@ const popId = `term-${id}-${Math.random().toString(36).slice(2, 7)}`;
     line-height: 1.1;
   }
 
-  .term-def :global(p) {
+  .term-def {
+    display: block;
     margin-top: var(--space-3xs);
     text-indent: 0;
     hyphens: manual;

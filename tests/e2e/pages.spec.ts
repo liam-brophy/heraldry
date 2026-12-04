@@ -37,6 +37,21 @@ test('every zine section is linked from the contents', async ({ page }) => {
   await expect(links).toHaveCount(8);
 });
 
+test('glossary definitions stay hidden inside their popovers', async ({ page }) => {
+  await page.goto('/zine/03-grammar-of-blazon');
+  // Every piece of definition text must sit inside a popover. If the popover markup
+  // broke the paragraph (e.g. a nested <p>), text would spill out into the prose.
+  const leaked = await page.evaluate(() => {
+    const walker = document.createTreeWalker(document.querySelector('.prose')!, NodeFilter.SHOW_TEXT);
+    const out: string[] = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (/named first in a blazon/.test(n.textContent ?? '') && !n.parentElement?.closest('.term-pop')) out.push(n.textContent!);
+    }
+    return out;
+  });
+  expect(leaked).toEqual([]);
+});
+
 test('glossary terms open a definition from the keyboard', async ({ page }) => {
   await page.goto('/zine/03-grammar-of-blazon');
   const term = page.locator('.term-trigger', { hasText: 'bend' }).first();
