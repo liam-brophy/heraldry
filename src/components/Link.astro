@@ -1,0 +1,8 @@
+---
+/** Replaces <a> in MDX so root-relative links respect the site's base path. */
+import { url } from '../site';
+const { href, ...rest } = Astro.props as { href?: string; [k: string]: unknown };
+const resolved = typeof href === 'string' && href.startsWith('/') ? url(href) : href;
+---
+
+<a href={resolved} {...rest}><slot /></a>

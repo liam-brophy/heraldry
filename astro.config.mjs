@@ -13,7 +13,4 @@ export default defineConfig({
   base,
   trailingSlash: 'ignore',
   integrations: [mdx(), svelte()],
-  markdown: {
-    smartypants: true,
-  },
 });

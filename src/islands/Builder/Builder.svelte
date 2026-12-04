@@ -169,7 +169,7 @@
     <div class="blazon-box">
       <p class="caption caption-caps muted" id="blazon-label">Blazon</p>
       <p class="blazon" aria-live="polite" aria-labelledby="blazon-label">
-        <span class="visually-hidden">Blazon: </span>{blazonText}
+        <span class="visually-hidden">Blazon: </span><span class="blazon-text">{blazonText}</span>
       </p>
       <div class="actions">
         <button type="button" class="button" onclick={() => copy(blazonText, 'Blazon')}>Copy blazon</button>
