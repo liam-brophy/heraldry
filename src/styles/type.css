@@ -107,6 +107,7 @@ a:hover {
 .lead {
   font-size: var(--step-1);
   line-height: 1.35;
+  hyphens: manual;
 }
 
 /* Tiny, technical, tracked-out captions: the counterweight to the display face. */
