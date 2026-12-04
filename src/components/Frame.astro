@@ -1,0 +1,28 @@
+---
+/**
+ * A thin rounded-rectangle frame with optional corner captions and a top tab,
+ * after the specimen sheets on the moodboard.
+ */
+interface Props {
+  tab?: string;
+  tl?: string;
+  tr?: string;
+  bl?: string;
+  br?: string;
+  small?: boolean;
+  as?: 'div' | 'section' | 'figure' | 'article';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { tab, tl, tr, bl, br, small = false, as: Tag = 'div', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['frame', small && 'frame-small', className]} {...rest}>
+  {tab && <p class="frame-tab caption">{tab}</p>}
+  {tl && <p class="corner corner-tl caption">{tl}</p>}
+  {tr && <p class="corner corner-tr caption">{tr}</p>}
+  <slot />
+  {bl && <p class="corner corner-bl caption">{bl}</p>}
+  {br && <p class="corner corner-br caption">{br}</p>}
+</Tag>

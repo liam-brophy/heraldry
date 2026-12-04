@@ -1,0 +1,77 @@
+---
+import { nav, site, url } from '../site';
+
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="masthead page">
+  <a class="masthead-title" href={url('/')}>
+    <span class="display" aria-hidden="true">{site.title}</span>
+    <span class="visually-hidden">{site.title}, home</span>
+  </a>
+  <nav aria-label="Sections">
+    <ol class="caption">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              <span class="num" aria-hidden="true">{item.number}.</span> {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+</header>
+
+<style>
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-m) var(--space-s);
+    border-bottom: var(--rule);
+    margin-bottom: var(--space-xl);
+  }
+
+  /* The rule runs the full page width but the content stays on the grid. */
+  .masthead {
+    max-width: none;
+    padding-inline: max(var(--margin-inline), calc((100% - var(--page-max)) / 2 + var(--margin-inline)));
+  }
+
+  .masthead-title {
+    text-decoration: none;
+    font-size: var(--step-3);
+    line-height: 1;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a[aria-current='page'] {
+    text-decoration-thickness: 2px;
+  }
+
+  nav a {
+    text-decoration-color: transparent;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    text-decoration-color: var(--vermilion);
+  }
+
+  .num {
+    color: var(--ink-soft);
+  }
+</style>

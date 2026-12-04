@@ -1,0 +1,9 @@
+---
+/** Visible marker for content that is still placeholder. */
+interface Props {
+  note?: string;
+}
+const { note } = Astro.props;
+---
+
+<span class="todo-flag" title={note}>TODO{note ? `: ${note}` : ''}</span>

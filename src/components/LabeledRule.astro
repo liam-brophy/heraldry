@@ -1,0 +1,16 @@
+---
+/** A hairline rule with a label, like the rows of a specimen sheet. */
+interface Props {
+  label: string;
+  level?: 2 | 3 | 4;
+  under?: boolean;
+  id?: string;
+}
+
+const { label, level = 2, under = false, id } = Astro.props;
+const Tag = `h${level}` as 'h2' | 'h3' | 'h4';
+---
+
+<Tag id={id} class:list={['labeled-rule', 'caption', 'caption-caps', under && 'labeled-rule--under']}>
+  {label}
+</Tag>
