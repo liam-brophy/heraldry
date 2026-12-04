@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+playwright-report/
+test-results/
+scripts/.cache/
+.env
