@@ -1,0 +1,94 @@
+/*
+ * Design tokens. One source of truth for the site and the builder.
+ * Swapping a face or a colour should only ever mean editing this file.
+ */
+
+:root {
+  /* ── Palette ─────────────────────────────────────────────── */
+  --paper: #f4efe6;          /* cream */
+  --paper-deep: #ebe4d6;     /* a step down, for wells and hover */
+  --ink: #141414;
+  --ink-soft: #4a4740;       /* secondary text, 8.6:1 on paper */
+  --vermilion: #e8542a;      /* 3.2:1 on paper: display sizes and fills only */
+  --vermilion-text: #b23a1c; /* 5.2:1 on paper: links, small accent text */
+  --rose: #e0407a;           /* 3.5:1 on paper: display sizes and fills only, use sparingly */
+  --rose-text: #a8245a;
+  --forest: #1f2a22;
+  --sage: #b9c2ae;
+
+  /* ── Heraldic tinctures ──────────────────────────────────── */
+  /* Metals */
+  --or: #e2b13c;
+  --argent: #fbfaf7;
+  /* Colours */
+  --gules: #d6402a;
+  --azure: #2a5db0;
+  --vert: #2f7a4a;
+  --purpure: #7b3f8c;
+  --sable: var(--ink);
+  /* Furs are patterns built from these (see Shield.svelte):
+     ermine = argent field, sable spots; vair = argent and azure bells. */
+
+  /* Outline used on every shield and charge. */
+  --heraldic-line: var(--ink);
+  --heraldic-line-width: 1.5;
+
+  /* ── Type ────────────────────────────────────────────────── */
+  /* TODO(liam): [FINAL DISPLAY FACE + LICENSE] — swap here only. */
+  --font-display: 'Grenze Gotisch', 'UnifrakturMaguntia', serif;
+  --font-text: 'EB Garamond', 'Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Scale: a major third (1.25) from a 20px text size. Book text on
+     screen wants to be larger than print; EB Garamond has a small x-height. */
+  --step--2: 0.6875rem;  /* 11px: captions */
+  --step--1: 0.875rem;   /* 14px: UI, sidenotes */
+  --step-0: 1.25rem;     /* 20px: body */
+  --step-1: 1.5625rem;   /* 25px */
+  --step-2: 1.953rem;    /* 31px */
+  --step-3: 2.441rem;    /* 39px */
+  --step-4: 3.052rem;    /* 49px */
+  --step-5: clamp(3.052rem, 2rem + 4.5vw, 4.768rem);
+  --step-6: clamp(4rem, 2rem + 9vw, 9rem);  /* cover lockup */
+
+  --leading: 1.45;
+  --leading-tight: 1.1;
+  --measure: 34em;           /* ≈ 65 characters of EB Garamond */
+  --tracking-caption: 0.08em;
+
+  /* ── Space (multiples of the baseline) ──────────────────── */
+  --baseline: 1.8125rem;     /* step-0 × leading */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6.5rem;
+
+  /* ── Lines and frames ───────────────────────────────────── */
+  --hairline: 1px;
+  --rule: var(--hairline) solid var(--ink);
+  --frame-radius: 18px;
+  --frame-radius-small: 10px;
+
+  /* ── Grid (print-derived: 12 columns inside wide margins) ─ */
+  --page-max: 84rem;
+  --margin-inline: clamp(1.25rem, 5vw, 4.5rem);
+  --gutter: clamp(1rem, 2vw, 1.5rem);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 180ms;
+
+  /* ── Focus ──────────────────────────────────────────────── */
+  --focus-ring: 2px solid var(--ink);
+  --focus-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}

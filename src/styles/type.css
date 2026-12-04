@@ -1,0 +1,223 @@
+/* Base and typography. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  hanging-punctuation: first allow-end last; /* Safari only; harmless elsewhere */
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: var(--leading);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+figure {
+  margin: 0;
+}
+
+p + p {
+  text-indent: 1.2em; /* book convention: indent, no space, between paragraphs */
+}
+
+p {
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--vermilion);
+}
+
+a:hover {
+  color: var(--vermilion-text);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--sage);
+  color: var(--ink);
+}
+
+/* ── Type roles ─────────────────────────────────────────── */
+
+/* Blackletter is display only, at large sizes, and never the only label:
+   every .display has real text in the accessible name or nearby. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: normal;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+.display-1 { font-size: var(--step-6); }
+.display-2 { font-size: var(--step-5); }
+.display-3 { font-size: var(--step-4); }
+
+.heading-1 { font-size: var(--step-3); }
+.heading-2 { font-size: var(--step-2); }
+.heading-3 { font-size: var(--step-1); }
+
+.smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.35;
+}
+
+/* Tiny, technical, tracked-out captions: the counterweight to the display face. */
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  line-height: 1.35;
+  letter-spacing: var(--tracking-caption);
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+
+.caption-caps {
+  text-transform: uppercase;
+}
+
+.ui {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-s);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2xs) var(--space-xs);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link:focus {
+  top: var(--space-s);
+  outline-color: var(--vermilion);
+}
+
+/* ── Prose (the zine text) ─────────────────────────────── */
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: var(--baseline);
+}
+
+.prose > p + p {
+  margin-top: 0;
+}
+
+.prose h2 {
+  font-size: var(--step-2);
+  margin-top: calc(var(--baseline) * 2);
+}
+
+.prose h3 {
+  font-size: var(--step-0);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  margin-top: calc(var(--baseline) * 1.5);
+}
+
+.prose h2 + p,
+.prose h3 + p {
+  text-indent: 0;
+}
+
+.prose blockquote {
+  padding-inline-start: var(--space-m);
+  border-inline-start: var(--rule);
+  font-style: italic;
+}
+
+.prose ul,
+.prose ol {
+  padding-inline-start: 1.2em;
+}
+
+.prose abbr {
+  font-variant-caps: all-small-caps;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+/* Opening paragraph: drop the indent, set the first line in small caps. */
+.prose > p:first-of-type {
+  text-indent: 0;
+}
+
+.prose > p:first-of-type::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+}
