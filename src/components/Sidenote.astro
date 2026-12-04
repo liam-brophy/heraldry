@@ -1,0 +1,59 @@
+---
+/**
+ * A numbered sidenote. In wide layouts it sits in the outer margin beside its
+ * reference; on narrow screens it drops in below the line as a small aside.
+ * Phrasing content only, so it can live inside a paragraph.
+ */
+---
+
+<span class="sidenote-wrap"
+  ><span class="sidenote-ref" aria-hidden="true"></span><span class="sidenote" role="note"
+    ><span class="visually-hidden">Note: </span><slot /></span
+  ></span
+>
+
+<style>
+  .sidenote-wrap {
+    counter-increment: sidenote;
+  }
+
+  .sidenote-ref::after {
+    content: counter(sidenote);
+    font-family: var(--font-mono);
+    font-size: 0.6em;
+    vertical-align: super;
+    line-height: 0;
+    color: var(--vermilion-text);
+    padding-inline-start: 0.1em;
+  }
+
+  .sidenote {
+    display: block;
+    margin: var(--space-2xs) 0 var(--space-xs) var(--space-m);
+    padding-inline-start: var(--space-xs);
+    border-inline-start: var(--rule);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    text-indent: 0;
+    hyphens: manual;
+    color: var(--ink-soft);
+  }
+
+  .sidenote::before {
+    content: counter(sidenote) '. ';
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--vermilion-text);
+  }
+
+  @media (min-width: 72rem) {
+    .sidenote {
+      float: right;
+      clear: right;
+      width: var(--sidenote-width, 14rem);
+      margin: 0.3em calc(-1 * (var(--sidenote-width, 14rem) + var(--space-l))) var(--space-s) 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+</style>

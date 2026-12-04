@@ -15,12 +15,12 @@ export interface TinctureWarning {
   kind: 'metal-on-metal' | 'colour-on-colour' | 'same-tincture';
 }
 
-function check(top: Tincture, grounds: Tincture[], what: string, onWhat: string): TinctureWarning | null {
+function check(top: Tincture, grounds: Tincture[], what: string, onWhat: string, plural = false): TinctureWarning | null {
   const unique = [...new Set(grounds)];
   if (unique.length === 1 && unique[0] === top) {
     return {
       kind: 'same-tincture',
-      message: `The ${what} is ${TINCTURE_INFO[top].blazon} on ${TINCTURE_INFO[top].blazon}, so it will not be visible.`,
+      message: `The ${what} ${plural ? 'are' : 'is'} ${TINCTURE_INFO[top].blazon} on ${TINCTURE_INFO[top].blazon}, so ${plural ? 'they' : 'it'} won't be visible.`,
     };
   }
   const topClass = tinctureClass(top);
@@ -30,7 +30,7 @@ function check(top: Tincture, grounds: Tincture[], what: string, onWhat: string)
   const names = unique.map((g) => TINCTURE_INFO[g].blazon).join(' and ');
   return {
     kind: topClass === 'metal' ? 'metal-on-metal' : 'colour-on-colour',
-    message: `${topClass === 'metal' ? 'Metal on metal' : 'Colour on colour'}: the ${what} (${TINCTURE_INFO[top].blazon}) lies on ${onWhat} (${names}).`,
+    message: `${topClass === 'metal' ? 'Metal on metal' : 'Colour on colour'}: the ${what} (${TINCTURE_INFO[top].blazon}) ${plural ? 'lie' : 'lies'} on ${onWhat} (${names}).`,
   };
 }
 
@@ -49,7 +49,7 @@ export function tinctureWarnings(arms: Arms): TinctureWarning[] {
     const ground =
       charge.placement === 'on-ordinary' && ordinary ? [ordinary.tincture] : fieldTinctures;
     const onWhat = charge.placement === 'on-ordinary' && ordinary ? `the ${ordinary.kind.replace('-', ' ')}` : 'the field';
-    const w = check(charge.tincture, ground, charge.count === 1 ? 'charge' : 'charges', onWhat);
+    const w = check(charge.tincture, ground, charge.count === 1 ? 'charge' : 'charges', onWhat, charge.count > 1);
     if (w) warnings.push(w);
   }
 

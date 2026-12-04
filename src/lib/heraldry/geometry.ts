@@ -119,7 +119,7 @@ export function ordinaryShape(kind: OrdinaryKind, fp: number): OrdinaryShape {
         width: BAND,
       };
     case 'pile':
-      return { type: 'area', d: `M58,-20 H142 L100,${Math.round(H * 0.8)} Z` };
+      return { type: 'area', d: `M46,-20 H154 L100,${Math.round(H * 0.8)} Z` };
     case 'bordure':
       return { type: 'bordure', width: BORDURE };
   }

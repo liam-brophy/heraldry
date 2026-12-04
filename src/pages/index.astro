@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import Arms from '../components/Arms.astro';
+import { nav, site, url } from '../site';
+
+// TODO(liam): the cover image. Any arms token works (copy the ?arms= value from the builder URL),
+// or swap this for a historical plate once one is cleared (see assets/historical/README.md).
+const coverToken = '1_heater_gu_chevron.ar_mullet.or.3.f.d';
+
+const blurbs: Record<string, string> = {
+  '/zine': 'The full text of the printed zine.',
+  '/make': 'Build a coat of arms; get its blazon.',
+  '/reading': 'An annotated bibliography.',
+  '/free-library': 'Armorials you can see in Philadelphia.',
+  '/about': 'Who made this, and how.',
+};
+---
+
+<Base bare>
+  <div class="cover page">
+    <div class="frame cover-frame">
+      <p class="corner corner-tl caption">{site.edition}</p>
+      <p class="corner corner-tr caption">{site.year}</p>
+
+      <div class="lockup">
+        <h1>
+          <span class="display display-1" aria-hidden="true">{site.title}</span>
+          <span class="visually-hidden">{site.title}</span>
+        </h1>
+        <p class="caption caption-caps subtitle">{site.subtitle}</p>
+      </div>
+
+      <figure class="cover-arms">
+        <Arms token={coverToken} />
+      </figure>
+
+      <p class="corner corner-bl caption">Web companion</p>
+      <p class="corner corner-br caption">{site.designers.join(' & ')}</p>
+    </div>
+
+    <nav aria-label="Contents" class="contents">
+      <h2 class="labeled-rule caption caption-caps">Contents</h2>
+      <ol>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={url(item.href)}>
+                <span class="caption num">{item.number}.</span>
+                <span class="heading-3 label">{item.label}</span>
+                <span class="caption muted blurb">{blurbs[item.href]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .cover {
+    padding-top: var(--space-l);
+  }
+
+  .cover-frame {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-2xl) var(--space-l) var(--space-xl);
+    min-height: min(80vh, 52rem);
+  }
+
+  @media (min-width: 56rem) {
+    .cover-frame {
+      grid-template-columns: 1.4fr 1fr;
+      padding-inline: var(--space-xl);
+    }
+  }
+
+  .lockup h1 {
+    line-height: 0.85;
+  }
+
+  .subtitle {
+    margin-top: var(--space-m);
+    max-width: 28rem;
+  }
+
+  .cover-arms {
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+
+  .contents {
+    margin-top: var(--space-xl);
+  }
+
+  .contents ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .contents li {
+    border-bottom: var(--rule);
+  }
+
+  .contents a {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0 var(--space-s);
+    align-items: baseline;
+    padding: var(--space-s) 0;
+    text-decoration: none;
+  }
+
+  @media (min-width: 48rem) {
+    .contents a {
+      grid-template-columns: 2.5rem 1fr 1fr;
+    }
+  }
+
+  .contents a:hover .label {
+    color: var(--vermilion-text);
+  }
+
+  .blurb {
+    grid-column: 2;
+  }
+
+  @media (min-width: 48rem) {
+    .blurb {
+      grid-column: 3;
+      text-align: right;
+    }
+  }
+</style>

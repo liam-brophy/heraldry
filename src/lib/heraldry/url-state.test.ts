@@ -41,7 +41,11 @@ describe('url state', () => {
   });
 
   it('produces a short, readable token', () => {
-    expect(encodeArms(samples[2]!)).toBe('1~heater~az~bend.or~lion-rampant.ar.2.f.d');
+    expect(encodeArms(samples[2]!)).toBe('1_heater_az_bend.or_lion-rampant.ar.2.f.d');
+  });
+
+  it('accepts ~ as a separator too', () => {
+    expect(decodeArms('1~heater~az~bend.or').fellBack).toBe(false);
   });
 
   it('falls back to the default for nonsense, without throwing', () => {

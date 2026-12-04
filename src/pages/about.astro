@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import LabeledRule from '../components/LabeledRule.astro';
+import Todo from '../components/Todo.astro';
+import { site, url } from '../site';
+import { chargeEntries } from '../lib/charges-server';
+
+const licenceCounts = chargeEntries.reduce<Record<string, number>>((acc, c) => {
+  acc[c.license] = (acc[c.license] ?? 0) + 1;
+  return acc;
+}, {});
+
+// TODO(liam): print edition details.
+const printSpecs = [
+  ['Format', 'TODO: trim size, page count'],
+  ['Paper', 'TODO: stock and weight'],
+  ['Printing', 'TODO: method (risograph? offset?), inks'],
+  ['Binding', 'TODO'],
+  ['Edition', 'TODO: run size'],
+  ['Get a copy', 'TODO: where and how much'],
+];
+
+const faces = [
+  ['Display', 'Grenze Gotisch', 'Renata Polastri & Omnibus-Type, SIL OFL 1.1', 'Stand-in for the print display face. TODO(liam): [FINAL DISPLAY FACE + LICENSE]'],
+  ['Text', 'EB Garamond', 'Georg Duffner & Octavio Pardo, SIL OFL 1.1', 'Upstream build, for its small caps and old-style figures'],
+  ['Captions', 'IBM Plex Mono', 'Mike Abbink & Bold Monday for IBM, SIL OFL 1.1', ''],
+];
+---
+
+<Base title="About Us" description="Who made this, how, and the colophon.">
+  <div class="page grid">
+    <header class="span-text">
+      <p class="caption caption-caps muted">5. About Us</p>
+      <h1 class="heading-1">About</h1>
+    </header>
+
+    <section class="span-text block" aria-labelledby="h-designers">
+      <LabeledRule label="Designers" id="h-designers" />
+      <div class="people">
+        {
+          site.designers.map((name) => (
+            <div class="person">
+              <h3 class="heading-3">{name}</h3>
+              <p class="muted">
+                Short bio. <Todo note="[DESIGNER NAMES + SHORT BIOS]" />
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="span-text block" aria-labelledby="h-process">
+      <LabeledRule label="Process" id="h-process" />
+      <div class="prose">
+        <p>
+          How the zine was made: research, drawing, layout, printing. <Todo note="process notes and images" />
+        </p>
+        <p>
+          The website is a companion to the printed edition, not a replacement for it. The builder on
+          <a href={url('/make')}>Make Your Arms</a> writes blazon as you go, because the language of heraldry is half of
+          what we find beautiful about it.
+        </p>
+      </div>
+    </section>
+
+    <section class="span-text block" aria-labelledby="h-print">
+      <LabeledRule label="Print edition" id="h-print" />
+      <dl class="specs">
+        {
+          printSpecs.map(([k, v]) => (
+            <div>
+              <dt class="caption caption-caps">{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="span-text block" id="colophon" aria-labelledby="h-colophon">
+      <LabeledRule label="Colophon" id="h-colophon" />
+      <dl class="specs">
+        {
+          faces.map(([role, face, credit, note]) => (
+            <div>
+              <dt class="caption caption-caps">{role}</dt>
+              <dd>
+                {face} <span class="caption muted">{credit}</span>
+                {note && <span class="caption muted block-note">{note}</span>}
+              </dd>
+            </div>
+          ))
+        }
+        <div>
+          <dt class="caption caption-caps">Built with</dt>
+          <dd>Astro, Svelte and hand-written CSS. <a href={site.repo}>Source on GitHub</a>.</dd>
+        </div>
+        <div>
+          <dt class="caption caption-caps">Charges</dt>
+          <dd>
+            {chargeEntries.length} drawings in the builder:
+            {Object.entries(licenceCounts).map(([l, n], i) => `${i ? ', ' : ' '}${n} ${l}`).join('')}.
+            <a href={url('/credits')}>Full image credits</a>.
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .block {
+    margin-top: var(--space-xl);
+  }
+
+  .block > :global(* + *) {
+    margin-top: var(--space-m);
+  }
+
+  .people {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  @media (min-width: 40rem) {
+    .people {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .person p {
+    margin-top: var(--space-2xs);
+  }
+
+  .specs > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3xs) var(--space-m);
+    padding-block: var(--space-xs);
+    border-bottom: 1px dotted var(--ink-soft);
+  }
+
+  @media (min-width: 40rem) {
+    .specs > div {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+
+  dt {
+    padding-top: 0.45em;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .block-note {
+    display: block;
+  }
+</style>

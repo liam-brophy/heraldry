@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Builder from '../islands/Builder/Builder.svelte';
+import { chargeEntries } from '../lib/charges-server';
+import canting from '../data/canting.json';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<Base title="Make Your Arms" description="Build a coat of arms and get its blazon as you go.">
+  <div class="page">
+    <header class="head">
+      <p class="caption caption-caps muted">2. Make Your Arms</p>
+      <h1 class="heading-1">Make your arms</h1>
+      <p class="lead muted intro">
+        Every choice writes its own blazon, the language heralds use to describe arms. Change anything and the sentence
+        changes with it.
+      </p>
+    </header>
+
+    <Builder client:load charges={chargeEntries} canting={canting.entries} base={base} />
+
+    <noscript>
+      <p class="frame">The builder needs JavaScript. The rest of the site works without it.</p>
+    </noscript>
+  </div>
+</Base>
+
+<style>
+  .head {
+    margin-bottom: var(--space-xl);
+  }
+
+  .intro {
+    margin-top: var(--space-s);
+    max-width: 36em;
+  }
+</style>

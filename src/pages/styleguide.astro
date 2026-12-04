@@ -1,0 +1,375 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../layouts/Base.astro';
+import Frame from '../components/Frame.astro';
+import LabeledRule from '../components/LabeledRule.astro';
+import Arms from '../components/Arms.astro';
+import Todo from '../components/Todo.astro';
+import { contrast, hexTokens } from '../lib/contrast';
+import { TINCTURES, TINCTURE_INFO } from '../lib/heraldry/tinctures';
+import { SHAPES, SHAPE_LABELS, DIVISIONS, DIVISION_LABELS, ORDINARIES, ORDINARY_LABELS } from '../lib/heraldry/model';
+import { chargeEntries } from '../lib/charges-server';
+import { url } from '../site';
+
+const tokens = hexTokens(readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf8'));
+const palette = ['paper', 'paper-deep', 'ink', 'ink-soft', 'vermilion', 'vermilion-text', 'rose', 'rose-text', 'forest', 'sage'];
+
+const ratio = (fg: string) => contrast(tokens[fg]!, tokens.paper!).toFixed(1);
+const grade = (r: number) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'Large text only' : 'Fails');
+
+const scale = [
+  ['step-6', 'Cover'],
+  ['step-5', 'Display'],
+  ['step-4', 'Display small'],
+  ['step-3', 'Heading 1'],
+  ['step-2', 'Heading 2'],
+  ['step-1', 'Heading 3 / lead'],
+  ['step-0', 'Body'],
+  ['step--1', 'UI / sidenotes'],
+  ['step--2', 'Captions'],
+];
+
+const displayFaces = [
+  ['Grenze Gotisch', 'Current display face'],
+  ['UnifrakturMaguntia', 'Alternative: textura'],
+  ['Pirata One', 'Alternative: condensed'],
+];
+
+const categories = [...new Set(chargeEntries.map((c) => c.category))];
+---
+
+<Base title="Styleguide" description="Palette, tinctures, type, frames, rules and captions.">
+  <div class="page sg">
+    <header>
+      <p class="caption caption-caps muted">Styleguide</p>
+      <h1 class="heading-1">Specimen</h1>
+      <p class="lead muted intro">
+        Every token in one place. Change <code>src/styles/tokens.css</code> and this page follows.
+      </p>
+    </header>
+
+    <!-- Palette -->
+    <section aria-labelledby="sg-palette">
+      <LabeledRule label="1. Palette" id="sg-palette" />
+      <ul class="swatches">
+        {
+          palette.map((name) => {
+            const r = Number(ratio(name));
+            return (
+              <li>
+                <span class="chip" style={`background: var(--${name})`} />
+                <span class="caption">
+                  --{name}
+                  <br />
+                  {tokens[name]}
+                  <br />
+                  <span class="muted">
+                    {name === 'paper' || name === 'paper-deep' ? 'background' : `${r}:1 on paper · ${grade(r)}`}
+                  </span>
+                </span>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <p class="caption note">
+        Vermilion and rose fail AA for body text on paper. Use them for display type and fills; use the -text variants for
+        links and small accents.
+      </p>
+    </section>
+
+    <!-- Tinctures -->
+    <section aria-labelledby="sg-tinctures">
+      <LabeledRule label="2. Tinctures" id="sg-tinctures" />
+      <ul class="specimen-row">
+        {
+          TINCTURES.map((t) => (
+            <li>
+              <Arms token={`1_heater_${TINCTURE_INFO[t].code}_-`} decorative />
+              <span class="caption">
+                {TINCTURE_INFO[t].blazon}
+                <br />
+                <span class="muted">
+                  {TINCTURE_INFO[t].kind} · --{t}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Type -->
+    <section aria-labelledby="sg-type">
+      <LabeledRule label="3. Type" id="sg-type" />
+      <div class="faces">
+        {
+          displayFaces.map(([face, label]) => (
+            <Frame small tl={label} class="face">
+              <p class="face-sample" style={`font-family: '${face}'`} aria-hidden="true">
+                Heraldry
+              </p>
+              <p class="caption muted">{face}</p>
+            </Frame>
+          ))
+        }
+      </div>
+      <p class="caption note">
+        <Todo note="[FINAL DISPLAY FACE + LICENSE]: change --font-display in tokens.css" />
+      </p>
+
+      <table class="scale">
+        <caption class="visually-hidden">Type scale</caption>
+        <tbody>
+          {
+            scale.map(([step, role]) => (
+              <tr>
+                <th scope="row" class="caption">
+                  --{step}
+                  <br />
+                  <span class="muted">{role}</span>
+                </th>
+                <td style={`font-size: var(--${step}); line-height: 1.1`} class={step === 'step-6' || step === 'step-5' ? 'display' : ''}>
+                  {step === 'step--2' ? <span class="caption">1. Hero · 2. Primary</span> : 'Azure, a bend Or'}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <div class="text-features">
+        <Frame small tl="Small caps">
+          <p><span class="smallcaps">Blazon, Fox-Davies, OPenn</span></p>
+        </Frame>
+        <Frame small tl="Old-style figures">
+          <p>Lewis E 17, 1340, 1909, 2026</p>
+        </Frame>
+        <Frame small tl="Italic">
+          <p><em>Per pale Or and Gules</em></p>
+        </Frame>
+        <Frame small tl="Caption (mono)">
+          <p class="caption">762 Glyphs in Total</p>
+        </Frame>
+      </div>
+    </section>
+
+    <!-- Frames, rules, captions -->
+    <section aria-labelledby="sg-frames">
+      <LabeledRule label="4. Frames, rules, captions" id="sg-frames" />
+      <div class="frames-demo">
+        <Frame tab="Titlecase Ligatures" tl="1. Hero" tr="2. Primary" bl="3. Micro" br="4. Token icon">
+          <p class="display display-3 center" aria-hidden="true">Arms</p>
+          <p class="visually-hidden">Frame specimen</p>
+        </Frame>
+        <div class="stack">
+          <LabeledRule label="Labeled rule" level={3} />
+          <LabeledRule label="Labeled rule, under" level={3} under />
+          <p class="caption">.caption: IBM Plex Mono, 11px, tracked 0.08em</p>
+          <p class="caption caption-caps">.caption-caps: same, in capitals</p>
+          <p>
+            <a class="button" href="#sg-frames">Button</a>
+            <a class="button button--solid" href="#sg-frames">Solid button</a>
+          </p>
+          <p><a href="#sg-frames">A text link</a> · <Todo note="a placeholder flag" /></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Builder specimen sheet -->
+    <section aria-labelledby="sg-shields">
+      <LabeledRule label="5. Shield shapes" id="sg-shields" />
+      <ul class="specimen-row">
+        {
+          SHAPES.map((s) => (
+            <li>
+              <Arms token={`1_${s}_ar_-`} decorative />
+              <span class="caption">{SHAPE_LABELS[s]}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <LabeledRule label="6. Divisions of the field" />
+      <ul class="specimen-row">
+        {
+          DIVISIONS.filter((d) => d !== 'plain').map((d) => (
+            <li>
+              <Arms token={`1_heater_${d}.ar.gu_-`} decorative />
+              <span class="caption">{DIVISION_LABELS[d]}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <LabeledRule label="7. Ordinaries" />
+      <ul class="specimen-row">
+        {
+          ORDINARIES.map((o) => (
+            <li>
+              <Arms token={`1_heater_az_${o}.or`} decorative />
+              <span class="caption">{ORDINARY_LABELS[o]}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        categories.map((cat) => (
+          <>
+            <LabeledRule label={`Charges: ${cat}`} />
+            <ul class="specimen-row charges">
+              {chargeEntries
+                .filter((c) => c.category === cat)
+                .map((c) => (
+                  <li>
+                    <img src={url(`/${c.file}`)} alt="" width="64" height="64" style="color: var(--ink)" />
+                    <span class="caption">{c.name}</span>
+                  </li>
+                ))}
+            </ul>
+          </>
+        ))
+      }
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sg > section {
+    margin-top: var(--space-xl);
+  }
+
+  .sg > section > :global(* + *) {
+    margin-top: var(--space-m);
+  }
+
+  .intro {
+    margin-top: var(--space-s);
+  }
+
+  .note {
+    max-width: 40rem;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-m) var(--gutter);
+    list-style: none;
+    padding: 0;
+  }
+
+  .swatches li {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .chip {
+    display: block;
+    aspect-ratio: 3 / 2;
+    border: var(--rule);
+    border-radius: var(--frame-radius-small);
+  }
+
+  .specimen-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: var(--space-m) var(--gutter);
+    list-style: none;
+    padding: 0;
+  }
+
+  .specimen-row li {
+    display: grid;
+    gap: var(--space-2xs);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .specimen-row :global(.arms) {
+    width: 4.5rem;
+  }
+
+  .faces {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .faces {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .faces :global(.face) {
+    padding-top: var(--space-l);
+  }
+
+  .face-sample {
+    font-size: var(--step-4);
+    line-height: 1.1;
+  }
+
+  .scale {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .scale th {
+    width: 9rem;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
+  }
+
+  .scale td {
+    padding: var(--space-xs) 0;
+    overflow-wrap: anywhere;
+  }
+
+  .scale tr + tr > * {
+    border-top: 1px dotted var(--ink-soft);
+  }
+
+  .text-features {
+    display: grid;
+    gap: var(--gutter);
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+
+  .text-features :global(.frame) {
+    padding-top: var(--space-l);
+  }
+
+  .frames-demo {
+    display: grid;
+    gap: var(--space-l) var(--gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .frames-demo {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .frames-demo :global(.frame) {
+    padding-block: var(--space-xl);
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .charges img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+</style>

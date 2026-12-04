@@ -1,0 +1,20 @@
+{
+  "_comment": "Canting helper word list. Each entry maps sounds or words that can appear in a name to a charge slug (from charges.json) or, if we have no artwork yet, a free-text idea. TODO(liam): extend and check every pun.",
+  "entries": [
+    { "match": ["star", "starr", "stern", "estelle", "stella"], "charge": "mullet", "pun": "Star → mullet (a heraldic star)" },
+    { "match": ["moon", "mohn", "luna", "crescent"], "charge": "crescent", "pun": "Moon → crescent" },
+    { "match": ["ring", "rink"], "charge": "annulet", "pun": "Ring → annulet" },
+    { "match": ["key", "keyes", "keys", "kay", "schluessel", "schlüssel"], "charge": "key", "pun": "Keys → key" },
+    { "match": ["heart", "hart", "herz", "hertz", "harte"], "charge": "heart", "pun": "Heart / Hart → heart (or a stag, a hart, once we have one)" },
+    { "match": ["penny", "penn", "coin", "money", "mint", "bezant"], "charge": "roundel", "pun": "Coin → roundel (a gold one is a bezant)" },
+    { "match": ["cross", "crosby", "crossley", "kreuz", "croix"], "charge": "cross-crosslet", "pun": "Cross → cross crosslet" },
+    { "match": ["brick", "block", "baker", "bill"], "charge": "billet", "pun": "Brick / Bill → billet" },
+    { "match": ["diamond", "dimond", "mason"], "charge": "lozenge", "pun": "Diamond → lozenge" },
+    { "match": ["mesh", "mascall", "maskell", "net"], "charge": "mascle", "pun": "Mascle sounds like Mascall" },
+    { "match": ["lyon", "lyons", "lion", "leon", "leo", "loewe", "löwe"], "idea": "lion rampant", "pun": "Lyon → lion (León's own arms do this)" },
+    { "match": ["castle", "castell", "castillo", "burg"], "idea": "castle", "pun": "Castle → castle (as in the arms of Castile)" },
+    { "match": ["bird", "byrd", "vogel", "fogle"], "idea": "martlet", "pun": "Bird → martlet" },
+    { "match": ["fox", "fuchs", "todd"], "idea": "fox", "pun": "Fox → fox (a tod is an old word for one)" },
+    { "match": ["trump", "trumpington", "horn"], "idea": "trumpet or hunting horn", "pun": "Trumpington → trumpets, a classic medieval example" }
+  ]
+}

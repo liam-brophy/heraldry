@@ -1,0 +1,34 @@
+[
+  {
+    "id": "lewis-e-17",
+    "title": "Armorial (Lewis E 17)",
+    "kind": "manuscript",
+    "callNumber": "Lewis E 17",
+    "date": "16th century",
+    "description": "An Austro-Bavarian armorial held by the Rare Book Department and digitized in full on OPenn, the University of Pennsylvania's open manuscript repository.",
+    "url": "https://openn.library.upenn.edu/Data/0023/html/lewis_e_017.html",
+    "linkLabel": "View on OPenn",
+    "todo": "Add a sentence on why it matters to the zine, and check OPenn's licence for any images we reproduce."
+  },
+  {
+    "id": "rare-book-visit",
+    "title": "Visiting the Rare Book Department",
+    "kind": "visit",
+    "description": "Placeholder. How to make an appointment, opening hours, what to bring.",
+    "todo": "[Rare Book Department visit info]. Use the library's own wording and link; don't paraphrase hours."
+  },
+  {
+    "id": "holdings",
+    "title": "Related holdings",
+    "kind": "holdings",
+    "description": "Placeholder. Other armorials, heraldry books and manuscripts with arms worth seeing.",
+    "todo": "[relevant holdings]. List items with call numbers, only ones you have confirmed."
+  },
+  {
+    "id": "events",
+    "title": "Events and programs",
+    "kind": "events",
+    "description": "Placeholder. Talks, exhibitions or workshops connected to the zine.",
+    "todo": "[events/programs]. Add dated entries; remove this card if there are none."
+  }
+]

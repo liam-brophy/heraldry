@@ -51,10 +51,6 @@ figure {
   margin: 0;
 }
 
-p + p {
-  text-indent: 1.2em; /* book convention: indent, no space, between paragraphs */
-}
-
 p {
   text-wrap: pretty;
   hyphens: auto;
@@ -176,6 +172,7 @@ a:hover {
 
 .prose > p + p {
   margin-top: 0;
+  text-indent: 1.2em; /* book convention: indent, no space, between paragraphs */
 }
 
 .prose h2 {

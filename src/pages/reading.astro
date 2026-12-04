@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import LabeledRule from '../components/LabeledRule.astro';
+import Todo from '../components/Todo.astro';
+
+const all = await getCollection('reading');
+const groups = [
+  { kind: 'book', label: 'Books' },
+  { kind: 'online', label: 'Online' },
+  { kind: 'roll', label: 'Rolls of arms, online' },
+] as const;
+---
+
+<Base title="Further Reading" description="An annotated bibliography of heraldry, from Fox-Davies to kamon.">
+  <div class="page grid">
+    <header class="span-text">
+      <p class="caption caption-caps muted">3. Further Reading</p>
+      <h1 class="heading-1">Further reading</h1>
+      <p class="lead muted intro">Where we learned what we know. The pre-1929 books are free online.</p>
+    </header>
+
+    {
+      groups.map(({ kind, label }) => {
+        const items = all.filter((e) => e.data.kind === kind);
+        if (!items.length) return null;
+        return (
+          <section class="span-text group" aria-labelledby={`h-${kind}`}>
+            <LabeledRule label={label} id={`h-${kind}`} />
+            <ol class="bib">
+              {items.map(({ data }) => (
+                <li>
+                  <p class="cite">
+                    <span class="author smallcaps">{data.author}</span>,{' '}
+                    {data.url ? (
+                      <a href={data.url}>
+                        <cite>{data.title}</cite>
+                      </a>
+                    ) : (
+                      <cite>{data.title}</cite>
+                    )}
+                    <span class="muted">
+                      {' '}
+                      ({data.publisher}, {data.year})
+                    </span>
+                  </p>
+                  <p class="note">{data.note}</p>
+                  {data.todo && (
+                    <p>
+                      <Todo note={data.todo} />
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })
+    }
+  </div>
+</Base>
+
+<style>
+  .intro {
+    margin-top: var(--space-s);
+  }
+
+  .group {
+    margin-top: var(--space-xl);
+  }
+
+  .bib {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-m) 0 0;
+  }
+
+  .bib li {
+    padding-block: var(--space-s);
+    /* Hanging indent, as in a printed bibliography. */
+    padding-inline-start: 1.5em;
+    text-indent: -1.5em;
+  }
+
+  .bib li + li {
+    border-top: 1px dotted var(--ink-soft);
+  }
+
+  .bib p + p {
+    text-indent: 0;
+  }
+
+  .note {
+    font-style: italic;
+  }
+
+  cite {
+    font-style: italic;
+  }
+</style>

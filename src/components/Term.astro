@@ -1,0 +1,155 @@
+---
+/**
+ * An inline glossary term. Hover, focus or tap shows the definition and,
+ * where we have one, a tiny illustration. Uses the native popover API, so it
+ * works by click/Enter even before the enhancement script runs.
+ *
+ *   <Term id="bend">bend</Term>
+ */
+import { getEntry, render } from 'astro:content';
+import Arms from './Arms.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const entry = await getEntry('glossary', id);
+if (!entry) throw new Error(`Glossary term "${id}" not found in src/content/glossary/`);
+const { Content } = await render(entry);
+const popId = `term-${id}-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<span class="term"
+  ><button type="button" class="term-trigger" popovertarget={popId} aria-describedby={popId}><slot /></button
+  ><span popover="auto" id={popId} class="term-pop" role="tooltip">
+    {
+      entry.data.illustration && (
+        <span class="term-illus" aria-hidden="true">
+          <Arms token={entry.data.illustration} decorative />
+        </span>
+      )
+    }
+    <span class="term-body">
+      <span class="term-name smallcaps">{entry.data.term}</span>
+      {entry.data.note && <span class="term-note caption muted">{entry.data.note}</span>}
+      <span class="term-def"><Content /></span>
+    </span>
+  </span></span
+>
+
+<script>
+  // Enhancement: show on hover (mouse only) and position next to the term.
+  const HIDE_DELAY = 150;
+
+  function place(trigger: HTMLElement, pop: HTMLElement) {
+    const r = trigger.getBoundingClientRect();
+    const w = pop.offsetWidth;
+    const h = pop.offsetHeight;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    let top = r.bottom + 8;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  }
+
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>('.term-trigger')) {
+    const pop = document.getElementById(trigger.getAttribute('popovertarget')!);
+    if (!pop || !('showPopover' in pop)) continue;
+    let timer: number | undefined;
+
+    pop.addEventListener('toggle', (e) => {
+      if ((e as ToggleEvent).newState === 'open') place(trigger, pop);
+    });
+
+    const open = () => {
+      clearTimeout(timer);
+      if (!pop.matches(':popover-open')) pop.showPopover();
+    };
+    const close = () => {
+      timer = window.setTimeout(() => {
+        if (pop.matches(':popover-open')) pop.hidePopover();
+      }, HIDE_DELAY);
+    };
+
+    trigger.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && open());
+    trigger.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && close());
+    pop.addEventListener('pointerenter', () => clearTimeout(timer));
+    pop.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && close());
+  }
+</script>
+
+<style>
+  .term-trigger {
+    all: unset;
+    cursor: help;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.04em;
+    border-bottom: 1px dotted var(--ink);
+  }
+
+  .term-trigger:hover {
+    border-bottom-style: solid;
+    border-bottom-color: var(--vermilion);
+  }
+
+  .term-trigger:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .term-pop {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: min(22rem, calc(100vw - 16px));
+    padding: var(--space-s);
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--rule);
+    border-radius: var(--frame-radius-small);
+    box-shadow: 0 1px 0 var(--ink);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    text-indent: 0;
+    font-style: normal;
+  }
+
+  /* Without the script, center it (the browser default) but keep our skin. */
+  .term-pop:not([style]) {
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+  }
+
+  .term-pop:popover-open {
+    display: flex;
+    gap: var(--space-s);
+    align-items: flex-start;
+  }
+
+  .term-illus {
+    flex: 0 0 3.25rem;
+  }
+
+  .term-body {
+    display: block;
+  }
+
+  .term-name,
+  .term-note {
+    display: block;
+  }
+
+  .term-name {
+    font-size: var(--step-0);
+    line-height: 1.1;
+  }
+
+  .term-def :global(p) {
+    margin-top: var(--space-3xs);
+    text-indent: 0;
+    hyphens: manual;
+  }
+</style>

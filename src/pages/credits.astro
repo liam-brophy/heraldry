@@ -1,0 +1,120 @@
+---
+/**
+ * Generated from src/data/charges.json: never edit credits by hand,
+ * edit the manifest (or re-run the fetch script) instead.
+ */
+import Base from '../layouts/Base.astro';
+import LabeledRule from '../components/LabeledRule.astro';
+import { chargeEntries } from '../lib/charges-server';
+import { url } from '../site';
+
+const byLicence = new Map<string, typeof chargeEntries>();
+for (const c of chargeEntries) {
+  const list = byLicence.get(c.license) ?? [];
+  list.push(c);
+  byLicence.set(c.license, list);
+}
+const licences = [...byLicence.keys()].sort();
+const anyShareAlike = chargeEntries.some((c) => c.shareAlike);
+---
+
+<Base title="Image credits" description="Sources and licences for every drawing used on this site.">
+  <div class="page grid">
+    <header class="span-text">
+      <p class="caption caption-caps muted">Credits</p>
+      <h1 class="heading-1">Image credits</h1>
+      <p class="lead muted intro">
+        Every charge in the builder, where it came from and under what licence. This page is generated from the asset
+        manifest, so it can't fall out of date.
+      </p>
+      {
+        anyShareAlike && (
+          <p class="sa-note">
+            Some drawings are licensed CC BY-SA. Arms you export that use them are adaptations and must be shared under the
+            same licence; the builder says so when it applies.
+          </p>
+        )
+      }
+    </header>
+
+    {
+      licences.map((licence) => {
+        const items = byLicence.get(licence)!;
+        return (
+          <section class="span-full group" aria-label={licence}>
+            <LabeledRule label={`${licence} · ${items.length}`} />
+            <ul class="list">
+              {items.map((c) => (
+                <li>
+                  <img src={url(`/${c.file}`)} alt="" width="40" height="40" loading="lazy" />
+                  <div>
+                    <p class="name">{c.name}</p>
+                    <p class="caption muted">
+                      {c.author} · <a href={c.licenseUrl}>{c.license}</a> · <a href={c.sourceUrl}>source</a>
+                      {c.modified && ' · modified (recoloured and cleaned)'}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })
+    }
+
+    <section class="span-text group">
+      <LabeledRule label="Fonts" />
+      <p class="caption">
+        All typefaces are under the SIL Open Font License 1.1. Licence texts: <a href={url('/fonts/licenses/eb-garamond-OFL.txt')}
+          >EB Garamond</a
+        >, <a href={url('/fonts/licenses/grenze-gotisch-OFL.txt')}>Grenze Gotisch</a>, <a
+          href={url('/fonts/licenses/ibm-plex-mono-OFL.txt')}>IBM Plex Mono</a
+        >, <a href={url('/fonts/licenses/unifrakturmaguntia-OFL.txt')}>UnifrakturMaguntia</a>, <a
+          href={url('/fonts/licenses/pirata-one-OFL.txt')}>Pirata One</a
+        >.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .intro,
+  .sa-note {
+    margin-top: var(--space-s);
+  }
+
+  .sa-note {
+    padding: var(--space-s);
+    border: var(--rule);
+    border-radius: var(--frame-radius-small);
+    font-size: var(--step--1);
+  }
+
+  .group {
+    margin-top: var(--space-xl);
+  }
+
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-m) 0 0;
+    display: grid;
+    gap: var(--space-s) var(--gutter);
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+
+  .list li {
+    display: flex;
+    gap: var(--space-s);
+    align-items: flex-start;
+  }
+
+  .list img {
+    flex: none;
+    color: var(--ink);
+  }
+
+  .name {
+    line-height: 1.2;
+  }
+</style>

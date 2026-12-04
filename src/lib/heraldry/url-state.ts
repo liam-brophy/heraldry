@@ -1,14 +1,15 @@
 /**
  * Arms ⇄ a short, readable URL token.
  *
- *   1~heater~az~bend.or~lion-rampant.ar.2.f.d
+ *   1_heater_az_bend.or_lion-rampant.ar.2.f.d
  *   │ │      │  │       └ charge: slug . tincture . count . placement(f|o) . arrangement(d|p|x|b)
  *   │ │      │  └ ordinary: kind . tincture   ("-" for none)
  *   │ │      └ field: tincture, or division . tincture . tincture
  *   │ └ shape
  *   └ format version (bump it if the format ever changes; keep old decoders)
  *
- * `~` and `.` are unreserved in URLs, so the token never needs escaping.
+ * `_` and `.` survive URLSearchParams unescaped, so the token stays readable.
+ * `~` is also accepted as a separator (older links and hand-written tokens).
  * Decoding never throws: anything unreadable falls back to the default.
  */
 import {
@@ -60,7 +61,7 @@ export function encodeArms(arms: Arms): string {
       ].join('.'),
     );
   }
-  return parts.join('~');
+  return parts.join('_');
 }
 
 export interface DecodeResult {
@@ -71,7 +72,7 @@ export interface DecodeResult {
 
 export function decodeArms(token: string | null | undefined, knownCharges?: Set<string>): DecodeResult {
   if (!token) return { arms: structuredClone(DEFAULT_ARMS), fellBack: true };
-  const [version, shapeRaw, fieldRaw, ordinaryRaw, chargeRaw] = token.split('~');
+  const [version, shapeRaw, fieldRaw, ordinaryRaw, chargeRaw] = token.split(/[_~]/);
   if (version !== VERSION) return { arms: structuredClone(DEFAULT_ARMS), fellBack: true };
 
   let fellBack = false;

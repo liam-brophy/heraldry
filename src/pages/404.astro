@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Arms from '../components/Arms.astro';
+import { url } from '../site';
+---
+
+<Base title="Not found">
+  <div class="page notfound">
+    <div class="shield"><Arms token="1_heater_sa_-" label="Sable: a plain black shield" /></div>
+    <div>
+      <h1 class="heading-1">Sable</h1>
+      <p class="lead muted">A plain black shield: nothing here.</p>
+      <p><a href={url('/')}>Back to the cover</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .notfound {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+    align-items: center;
+  }
+
+  .shield {
+    width: 8rem;
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Term from '../../components/Term.astro';
+import Sidenote from '../../components/Sidenote.astro';
+import Todo from '../../components/Todo.astro';
+import { url } from '../../site';
+
+export async function getStaticPaths() {
+  const sections = (await getCollection('zine')).sort((a, b) => a.data.order - b.data.order);
+  return sections.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, prev: sections[i - 1], next: sections[i + 1], total: sections.length },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'zine'>;
+  prev?: CollectionEntry<'zine'>;
+  next?: CollectionEntry<'zine'>;
+  total: number;
+}
+
+const { entry, prev, next, total } = Astro.props;
+const { Content } = await render(entry);
+const { title, order, spread, images, credits, placeholder, summary } = entry.data;
+---
+
+<Base title={title} description={summary}>
+  <article class="page reading">
+    <header class="head">
+      <p class="caption caption-caps muted">
+        <a href={url('/zine')}>The Zine</a> · {String(order).padStart(2, '0')} of {String(total).padStart(2, '0')} · Spread {spread}
+      </p>
+      <h1 class="heading-1">{title}</h1>
+      {placeholder && <p class="placeholder-note"><Todo note="placeholder text, to be replaced with the final copy" /></p>}
+    </header>
+
+    <div class="prose">
+      <Content components={{ Term, Sidenote }} />
+    </div>
+
+    {
+      images.length > 0 && (
+        <section class="plates" aria-label="Images">
+          {images.map((img, i) => (
+            <figure class="frame frame-small">
+              <img src={url(img.src)} alt={img.alt} loading="lazy" />
+              <figcaption class="caption">
+                <span>Fig. {i + 1}. </span>
+                {img.caption} <span class="muted">{img.credit}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      credits.length > 0 && (
+        <footer class="credits caption muted">
+          <h2 class="labeled-rule caption caption-caps">Credits</h2>
+          <ul>
+            {credits.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+        </footer>
+      )
+    }
+
+    <nav class="pager caption" aria-label="Sections">
+      {prev ? <a href={url(`/zine/${prev.id}`)} rel="prev">← {prev.data.title}</a> : <span />}
+      {next ? <a href={url(`/zine/${next.id}`)} rel="next">{next.data.title} →</a> : <span />}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  /* Text block plus an outer margin for sidenotes, like a book page. */
+  .reading {
+    --sidenote-width: 14rem;
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure));
+    justify-content: start;
+  }
+
+  @media (min-width: 72rem) {
+    .reading {
+      grid-template-columns: minmax(0, var(--measure)) calc(var(--sidenote-width) + var(--space-l));
+      padding-inline-start: calc(var(--margin-inline) + 4vw);
+    }
+  }
+
+  .head,
+  .prose,
+  .plates,
+  .credits,
+  .pager {
+    grid-column: 1;
+  }
+
+  .head {
+    margin-bottom: var(--space-l);
+  }
+
+  .head h1 {
+    margin-top: var(--space-xs);
+  }
+
+  .placeholder-note {
+    margin-top: var(--space-s);
+  }
+
+  .prose {
+    counter-reset: sidenote;
+  }
+
+  .plates {
+    margin-top: var(--space-xl);
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .credits ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-xs);
+  }
+
+  .credits {
+    margin-top: var(--space-xl);
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-s);
+    border-top: var(--rule);
+  }
+</style>

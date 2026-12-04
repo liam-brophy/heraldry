@@ -1,0 +1,44 @@
+---
+/**
+ * A static coat of arms from a URL token, rendered at build time.
+ * Used for the cover, glossary illustrations and the styleguide.
+ */
+import { decodeArms } from '../lib/heraldry/url-state';
+import { renderArms } from '../lib/heraldry/render';
+import { blazon } from '../lib/heraldry/blazon';
+import { chargeLookup } from '../lib/heraldry/charges';
+import { chargeEntries, symbolsFor } from '../lib/charges-server';
+
+interface Props {
+  token: string;
+  /** Hide from assistive tech when the blazon is already given as text nearby. */
+  decorative?: boolean;
+  class?: string;
+  label?: string;
+}
+
+const { token, decorative = false, class: className, label } = Astro.props;
+const { arms } = decodeArms(token);
+const text = label ?? blazon(arms, chargeLookup(chargeEntries));
+const prefix = `a${Math.random().toString(36).slice(2, 8)}-`;
+let svg = renderArms(arms, {
+  idPrefix: prefix,
+  title: decorative ? undefined : text,
+  symbols: symbolsFor([arms.charge?.id]),
+});
+if (decorative) svg = svg.replace('role="img"', 'aria-hidden="true" focusable="false"');
+---
+
+<span class:list={['arms', className]} set:html={svg} />
+
+<style>
+  .arms {
+    display: inline-block;
+    line-height: 0;
+  }
+
+  .arms :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+</style>
