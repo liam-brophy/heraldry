@@ -1,0 +1,269 @@
+{
+  "generated": "2026-12-04T21:32:55.781Z",
+  "charges": [
+    {
+      "slug": "crescent",
+      "name": "Crescent",
+      "blazonTerm": "crescent",
+      "category": "celestial",
+      "tags": [
+        "moon",
+        "night",
+        "second son"
+      ],
+      "file": "charges/celestial/crescent.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Crescent: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "mullet",
+      "name": "Mullet",
+      "blazonTerm": "mullet",
+      "category": "celestial",
+      "tags": [
+        "star",
+        "spur",
+        "mill"
+      ],
+      "file": "charges/celestial/mullet.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Mullet: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "mullet-of-six-points",
+      "name": "Mullet of six points",
+      "blazonTerm": "mullet of six points",
+      "blazonPlural": "mullets of six points",
+      "category": "celestial",
+      "tags": [
+        "star"
+      ],
+      "file": "charges/celestial/mullet-of-six-points.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Mullet of six points: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "cross-crosslet",
+      "name": "Cross crosslet",
+      "blazonTerm": "cross crosslet",
+      "category": "crosses",
+      "tags": [
+        "cross",
+        "faith"
+      ],
+      "file": "charges/crosses/cross-crosslet.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Cross crosslet: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "cross-pattee",
+      "name": "Cross pattée",
+      "blazonTerm": "cross pattée",
+      "blazonPlural": "crosses pattée",
+      "category": "crosses",
+      "tags": [
+        "cross",
+        "templar",
+        "iron"
+      ],
+      "file": "charges/crosses/cross-pattee.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Cross pattée: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "annulet",
+      "name": "Annulet",
+      "blazonTerm": "annulet",
+      "category": "geometric",
+      "tags": [
+        "ring",
+        "circle",
+        "fifth son"
+      ],
+      "file": "charges/geometric/annulet.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Annulet: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "billet",
+      "name": "Billet",
+      "blazonTerm": "billet",
+      "category": "geometric",
+      "tags": [
+        "letter",
+        "brick",
+        "block"
+      ],
+      "file": "charges/geometric/billet.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Billet: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "lozenge",
+      "name": "Lozenge",
+      "blazonTerm": "lozenge",
+      "category": "geometric",
+      "tags": [
+        "diamond"
+      ],
+      "file": "charges/geometric/lozenge.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Lozenge: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "mascle",
+      "name": "Mascle",
+      "blazonTerm": "mascle",
+      "category": "geometric",
+      "tags": [
+        "diamond",
+        "mesh",
+        "net"
+      ],
+      "file": "charges/geometric/mascle.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Mascle: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "roundel",
+      "name": "Roundel",
+      "blazonTerm": "roundel",
+      "category": "geometric",
+      "tags": [
+        "coin",
+        "bezant",
+        "ball",
+        "circle"
+      ],
+      "file": "charges/geometric/roundel.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Roundel: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "heart",
+      "name": "Heart",
+      "blazonTerm": "heart",
+      "category": "objects",
+      "tags": [
+        "love",
+        "heart",
+        "douglas"
+      ],
+      "file": "charges/objects/heart.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Heart: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    },
+    {
+      "slug": "key",
+      "name": "Key",
+      "blazonTerm": "key",
+      "category": "objects",
+      "tags": [
+        "key",
+        "keys",
+        "lock",
+        "door",
+        "peter"
+      ],
+      "file": "charges/objects/key.svg",
+      "sourceUrl": "https://github.com/liam-brophy/heraldry/blob/main/scripts/starter-charges.mjs",
+      "author": "Heraldry zine project",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Key: drawn for this project, CC0 1.0 (no attribution required)",
+      "modified": false,
+      "shareAlike": false,
+      "unrestricted": true,
+      "styleFlag": "geometric starter set: flat, no hatching",
+      "origin": "starter"
+    }
+  ]
+}
