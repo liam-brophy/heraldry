@@ -34,14 +34,14 @@
   --heraldic-line-width: 1.5;
 
   /* ── Type ────────────────────────────────────────────────── */
-  /* TODO(liam): [FINAL DISPLAY FACE + LICENSE] — swap here only. */
-  --font-display: 'Grenze Gotisch', 'UnifrakturMaguntia', serif;
-  --font-text: 'EB Garamond', 'Garamond', 'Iowan Old Style', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Two faces only: a medieval display face and a plain sans for everything else.
+     TODO(liam): [FINAL DISPLAY FACE + LICENSE] — swap here only. MedievalSharp is
+     the closest OFL face to Lombardic capitals; alternatives: Uncial Antiqua, Almendra Display. */
+  --font-display: 'MedievalSharp', serif;
+  --font-text: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
 
-  /* Scale: a major third (1.25) from a 20px text size. Book text on
-     screen wants to be larger than print; EB Garamond has a small x-height. */
-  --step--2: 0.6875rem;  /* 11px: captions */
+  /* Scale: a major third (1.25) from a 20px text size. */
+  --step--2: 0.75rem;    /* 12px: captions (a sans needs a touch more than the old mono) */
   --step--1: 0.875rem;   /* 14px: UI, sidenotes */
   --step-0: 1.25rem;     /* 20px: body */
   --step-1: 1.5625rem;   /* 25px */
@@ -53,7 +53,7 @@
 
   --leading: 1.45;
   --leading-tight: 1.1;
-  --measure: 34em;           /* ≈ 65 characters of EB Garamond */
+  --measure: 32em;           /* ≈ 65 characters of Source Sans 3 */
   --tracking-caption: 0.08em;
 
   /* ── Space (multiples of the baseline) ──────────────────── */

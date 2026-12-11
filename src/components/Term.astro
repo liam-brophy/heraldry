@@ -85,6 +85,8 @@ const popId = `term-${id}-${Math.random().toString(36).slice(2, 7)}`;
 <style>
   .term-trigger {
     all: unset;
+    /* `all: unset` inherits the paragraph's text-indent, which a button (an inline-block) applies inside itself. */
+    text-indent: 0;
     cursor: help;
     font-variant-caps: all-small-caps;
     letter-spacing: 0.04em;
