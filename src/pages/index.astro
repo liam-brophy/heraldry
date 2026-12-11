@@ -1,22 +1,26 @@
 ---
+/**
+ * Home: the cover, then the whole zine, one section after another, to read by scrolling.
+ */
+import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Arms from '../components/Arms.astro';
-import { nav, site, url } from '../site';
+import Term from '../components/Term.astro';
+import Sidenote from '../components/Sidenote.astro';
+import Todo from '../components/Todo.astro';
+import Link from '../components/Link.astro';
+import { site, url } from '../site';
 
 // TODO(liam): the cover image. Any arms token works (copy the ?arms= value from the builder URL),
 // or swap this for a historical plate once one is cleared (see assets/historical/README.md).
 const coverToken = '1_heater_gu_chevron.ar_mullet.or.3.f.d';
 
-const blurbs: Record<string, string> = {
-  '/zine': 'The full text of the printed zine.',
-  '/make': 'Build a coat of arms; get its blazon.',
-  '/reading': 'An annotated bibliography.',
-  '/free-library': 'Armorials you can see in Philadelphia.',
-  '/about': 'Who made this, and how.',
-};
+const entries = (await getCollection('zine')).sort((a, b) => a.data.order - b.data.order);
+const sections = await Promise.all(entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<Base bare>
+<Base>
   <div class="cover page">
     <div class="frame cover-frame">
       <p class="corner corner-tl caption">{site.edition}</p>
@@ -42,12 +46,15 @@ const blurbs: Record<string, string> = {
       <h2 class="labeled-rule caption caption-caps">Contents</h2>
       <ol>
         {
-          nav.map((item) => (
+          entries.map((s) => (
             <li>
-              <a href={url(item.href)}>
-                <span class="caption num">{item.number}.</span>
-                <span class="heading-3 label">{item.label}</span>
-                <span class="caption muted blurb">{blurbs[item.href]}</span>
+              <a href={`#${s.id}`}>
+                <span class="caption num">{pad(s.data.order)}</span>
+                <span class="label">{s.data.title}</span>
+                <span class="caption muted spread">
+                  <span class="visually-hidden">Spread </span>
+                  {s.data.spread}
+                </span>
               </a>
             </li>
           ))
@@ -55,11 +62,63 @@ const blurbs: Record<string, string> = {
       </ol>
     </nav>
   </div>
+
+  {
+    sections.map(({ entry, Content }) => {
+      const { title, order, spread, images, credits, placeholder } = entry.data;
+      return (
+        <article class="page reading" id={entry.id} aria-labelledby={`h-${entry.id}`}>
+          <header class="head">
+            <p class="caption caption-caps muted">
+              {pad(order)} of {pad(entries.length)} · Spread {spread}
+            </p>
+            <h2 class="heading-1" id={`h-${entry.id}`}>
+              {title}
+            </h2>
+            {placeholder && (
+              <p class="placeholder-note">
+                <Todo note="placeholder text, to be replaced with the final copy" />
+              </p>
+            )}
+          </header>
+
+          <div class="prose">
+            <Content components={{ Term, Sidenote, Link, a: Link }} />
+          </div>
+
+          {images.length > 0 && (
+            <section class="plates" aria-label={`Images for ${title}`}>
+              {images.map((img, i) => (
+                <figure class="frame frame-small">
+                  <img src={url(img.src)} alt={img.alt} loading="lazy" />
+                  <figcaption class="caption">
+                    <span>Fig. {i + 1}. </span>
+                    {img.caption} <span class="muted">{img.credit}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </section>
+          )}
+
+          {credits.length > 0 && (
+            <footer class="credits caption muted">
+              <p class="caption-caps">Credits</p>
+              <ul>
+                {credits.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            </footer>
+          )}
+        </article>
+      );
+    })
+  }
 </Base>
 
 <style>
   .cover {
-    padding-top: var(--space-l);
+    padding-top: var(--space-s);
   }
 
   .cover-frame {
@@ -92,6 +151,8 @@ const blurbs: Record<string, string> = {
     justify-self: center;
   }
 
+  /* ── Contents ─────────────────────────────────────────── */
+
   .contents {
     margin-top: var(--space-xl);
   }
@@ -108,31 +169,78 @@ const blurbs: Record<string, string> = {
 
   .contents a {
     display: grid;
-    grid-template-columns: 2.5rem 1fr;
+    grid-template-columns: 2.5rem 1fr auto;
     gap: 0 var(--space-s);
     align-items: baseline;
     padding: var(--space-s) 0;
     text-decoration: none;
   }
 
-  @media (min-width: 48rem) {
-    .contents a {
-      grid-template-columns: 2.5rem 1fr 1fr;
-    }
+  .label {
+    font-size: var(--step-1);
   }
 
   .contents a:hover .label {
     color: var(--vermilion-text);
   }
 
-  .blurb {
-    grid-column: 2;
+  /* ── The zine, section by section ─────────────────────── */
+
+  /* Text block plus an outer margin for sidenotes, like a book page. */
+  .reading {
+    --sidenote-width: 14rem;
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure));
+    justify-content: start;
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-l);
+    border-top: var(--rule);
+    scroll-margin-top: var(--space-m);
   }
 
-  @media (min-width: 48rem) {
-    .blurb {
-      grid-column: 3;
-      text-align: right;
+  @media (min-width: 72rem) {
+    .reading {
+      grid-template-columns: minmax(0, var(--measure)) calc(var(--sidenote-width) + var(--space-l));
+      padding-inline-start: calc(var(--margin-inline) + 4vw);
     }
+  }
+
+  .head,
+  .prose,
+  .plates,
+  .credits {
+    grid-column: 1;
+  }
+
+  .head {
+    margin-bottom: var(--space-l);
+  }
+
+  .head h2 {
+    margin-top: var(--space-xs);
+  }
+
+  .placeholder-note {
+    margin-top: var(--space-s);
+  }
+
+  .prose {
+    counter-reset: sidenote;
+  }
+
+  .plates {
+    margin-top: var(--space-xl);
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .credits {
+    margin-top: var(--space-xl);
+  }
+
+  .credits ul {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-xs);
   }
 </style>

@@ -73,3 +73,21 @@ test('canting helper suggests a charge from a name', async ({ page }) => {
   await page.getByRole('button', { name: 'Use key' }).click();
   await expect(blazon(page)).toHaveText(/two keys Or$/);
 });
+
+test('randomize draws new arms that keep to the rule of tincture', async ({ page }) => {
+  await page.goto('/make');
+  await expect(blazon(page)).toHaveText('Azure, a bend Or');
+  const seen = new Set<string>();
+  for (let i = 0; i < 6; i++) {
+    await page.getByRole('button', { name: 'Randomize' }).click();
+    await expect(page).toHaveURL(/arms=1_/);
+    seen.add((await blazon(page).textContent())!);
+    await expect(page.locator('.warning')).toHaveCount(0);
+  }
+  expect(seen.size).toBeGreaterThan(1);
+
+  // The random arms are in the URL like any others, so they survive a reload.
+  const last = await blazon(page).textContent();
+  await page.reload();
+  await expect(blazon(page)).toHaveText(last!);
+});

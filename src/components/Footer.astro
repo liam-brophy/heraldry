@@ -7,11 +7,12 @@ import { site, url } from '../site';
   <div class="footer-grid caption">
     <p>{site.title} · {site.edition}, {site.year}</p>
     <p>
-      <a href={url('/about#colophon')}>Colophon</a> ·
-      <a href={url('/credits')}>Image credits</a> ·
-      <a href={url('/styleguide')}>Styleguide</a>
+      <a href={url('/make#credits')}>Image credits</a> · <a href={site.repo}>Source</a>
     </p>
-    <p class="muted">Set in EB Garamond, Grenze Gotisch and IBM Plex Mono</p>
+    <p class="muted">
+      Set in <a href={url('/fonts/licenses/medievalsharp-OFL.txt')}>MedievalSharp</a> and
+      <a href={url('/fonts/licenses/source-sans-3-OFL.txt')}>Source Sans 3</a>, SIL Open Font License
+    </p>
   </div>
 </footer>
 

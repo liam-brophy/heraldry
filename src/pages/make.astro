@@ -1,16 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import LabeledRule from '../components/LabeledRule.astro';
 import Builder from '../islands/Builder/Builder.svelte';
 import { chargeEntries } from '../lib/charges-server';
+import { url } from '../site';
 import canting from '../data/canting.json';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
+// Image credits are generated from src/data/charges.json: never edit them by hand,
+// edit the manifest (or re-run the fetch script) instead.
+const byLicence = new Map<string, typeof chargeEntries>();
+for (const c of chargeEntries) byLicence.set(c.license, [...(byLicence.get(c.license) ?? []), c]);
+const licences = [...byLicence.keys()].sort();
+const anyShareAlike = chargeEntries.some((c) => c.shareAlike);
 ---
 
-<Base title="Make Your Arms" description="Build a coat of arms and get its blazon as you go.">
+<Base title="Make your arms" description="Build a coat of arms and get its blazon as you go.">
   <div class="page">
     <header class="head">
-      <p class="caption caption-caps muted">2. Make Your Arms</p>
       <h1 class="heading-1">Make your arms</h1>
       <p class="lead muted intro">
         Every choice writes its own blazon, the language heralds use to describe arms. Change anything and the sentence
@@ -23,6 +31,41 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <noscript>
       <p class="frame">The builder needs JavaScript. The rest of the site works without it.</p>
     </noscript>
+
+    <section id="credits" class="credits" aria-labelledby="h-credits">
+      <h2 class="heading-2" id="h-credits">Image credits</h2>
+      <p class="muted intro">
+        Every charge in the builder, where it came from and under what licence.
+        {
+          anyShareAlike &&
+            ' Some drawings are CC BY-SA: arms you export that use them are adaptations and must be shared under the same licence. The builder says so when it applies.'
+        }
+      </p>
+      {
+        licences.map((licence) => {
+          const items = byLicence.get(licence)!;
+          return (
+            <div class="group">
+              <LabeledRule label={`${licence} · ${items.length}`} level={3} />
+              <ul class="list">
+                {items.map((c) => (
+                  <li>
+                    <img src={url(`/${c.file}`)} alt="" width="40" height="40" loading="lazy" />
+                    <div>
+                      <p class="name">{c.name}</p>
+                      <p class="caption muted">
+                        {c.author} · <a href={c.licenseUrl}>{c.license}</a> · <a href={c.sourceUrl}>source</a>
+                        {c.modified && ' · modified (recoloured and cleaned)'}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })
+      }
+    </section>
   </div>
 </Base>
 
@@ -34,5 +77,39 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   .intro {
     margin-top: var(--space-s);
     max-width: 36em;
+  }
+
+  .credits {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-l);
+    border-top: var(--rule);
+  }
+
+  .group {
+    margin-top: var(--space-l);
+  }
+
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-m) 0 0;
+    display: grid;
+    gap: var(--space-s) var(--gutter);
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  }
+
+  .list li {
+    display: flex;
+    gap: var(--space-s);
+    align-items: flex-start;
+  }
+
+  .list img {
+    flex: none;
+    color: var(--ink);
+  }
+
+  .name {
+    line-height: 1.2;
   }
 </style>

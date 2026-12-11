@@ -28,15 +28,15 @@ On macOS 13 and older, Playwright's bundled Chromium won't install. Use your own
 ```
 src/
   styles/         tokens.css (colours, tinctures, type, space), fonts.css, type.css, layout.css
-  site.ts         title, designers, nav, url() helper for the base path
+  site.ts         title, designers, the three-page nav, url() helper for the base path
   layouts/        Base.astro
-  components/     Frame, LabeledRule, Term (glossary popover), Sidenote, Arms (static shield), Todo
+  components/     LabeledRule, Term (glossary popover), Sidenote, Arms (static shield), Todo
   content/zine/   one .mdx per section/spread
   content/glossary/  one .md per blazon term
-  data/           reading.json, flp.json, canting.json, charges.json (generated)
-  lib/heraldry/   model, blazon, rules, url-state, geometry, render, export (pure TS, unit tested)
+  data/           canting.json, charges.json (generated)
+  lib/heraldry/   model, blazon, rules, url-state, random, geometry, render, export (pure TS, unit tested)
   islands/Builder/   the /make builder (Svelte 5)
-  pages/          one file per route, plus /styleguide and /credits
+  pages/          index (cover + the whole zine), make (builder + image credits), about (placeholder), 404
 scripts/          fetch-assets.mjs, starter-charges.mjs, lib/ (licence gate, Commons client, SVG normaliser)
 assets/           fetch-report.md, candidates.md, historical/ (hand-added plates)
 public/charges/   normalised charge SVGs, by category
@@ -45,18 +45,21 @@ tests/e2e/        Playwright specs
 
 ## Design system
 
-Everything lives in `src/styles/tokens.css`. `/styleguide` shows every token, with live contrast ratios.
+Everything lives in `src/styles/tokens.css`.
 
-- **Swap a typeface**: change `--font-display`, `--font-text` or `--font-mono`, and add its
-  `@font-face` to `fonts.css` with the woff2 in `src/assets/fonts/`.
-  EB Garamond comes from the [upstream repo](https://github.com/octaviopardo/EBGaramond12),
-  not Google Fonts: Google's build drops small caps and old-style figures.
+- **Two typefaces.** `--font-display` is MedievalSharp, a medieval face with Lombardic-style
+  capitals, for the title and page and section headings. `--font-text` is Source Sans 3 for
+  everything else, captions and buttons included. Both are SIL OFL, from
+  [google/fonts](https://github.com/google/fonts), subset to Latin with `pyftsubset --layout-features='*'`
+  so Source Sans 3 keeps its real small caps and old-style figures.
+- **Swap a typeface**: change `--font-display` or `--font-text`, add its `@font-face` to
+  `fonts.css` with the woff2 in `src/assets/fonts/`, and its licence to `public/fonts/licenses/`.
 - **Colour rules**: vermilion and rose are 3.2:1 and 3.5:1 on paper. Use them for display type
   and fills only. `--vermilion-text` and `--rose-text` are the text-safe versions. `npm test`
   fails if a text pair drops below 4.5:1.
 - **Tinctures** (`--or`, `--argent`, `--gules`, …) drive both the site and the builder. The hex
   values are mirrored in `src/lib/heraldry/tinctures.ts` for export, and a test keeps them in step.
-- **Blackletter is display-only.** Anywhere it's used, the real text is also there for screen readers.
+- **The display face is display-only.** Large sizes, never body text.
 
 ## Adding zine sections
 
@@ -65,9 +68,9 @@ Add `src/content/zine/NN-slug.mdx`:
 ```mdx
 ---
 title: The grammar of blazon
-order: 3                # sort order in the contents
+order: 3                # sort order on the home page
 spread: "06–09"         # pages in print
-summary: One line for the contents page.
+summary: One line, used as the section's description.
 images:
   - { src: /images/plate-12.jpg, alt: "…", caption: "…", credit: "Fox-Davies (1909). Public domain." }
 credits: ["Photography: …"]
@@ -87,6 +90,9 @@ an arms token, the same `?arms=` value the builder puts in its URL.
 ## The builder
 
 `/make` is one Svelte island over plain TypeScript modules:
+
+- `random.ts`: the Randomize button. Random structure, then tinctures chosen to keep the rule of
+  tincture, drawn from the charges the picker is showing (so the licence filter applies).
 
 - `model.ts`: the arms object and which counts and arrangements each layout allows.
 - `blazon.ts`: arms → blazon. Order, shared tinctures ("between two mullets Or"), chief and
@@ -108,7 +114,7 @@ borrowing blazonry's token tables (MIT, with credit), and test it as a round tri
 ## Charges: adding and curating
 
 The manifest `src/data/charges.json` is the single source of truth. The builder picker,
-`/credits`, the colophon and export attributions are all generated from it.
+the image credits at the foot of `/make` and export attributions are all generated from it.
 
 - **Starter set** (12 geometric charges, CC0, drawn in code): `node scripts/starter-charges.mjs`.
 - **Third-party set** (35 charges, public domain, from the
@@ -170,5 +176,5 @@ Netlify or Cloudflare Pages work too: build command `npm run build`, output `dis
 ## Open TODOs
 
 `grep -rn "TODO(liam)" --exclude-dir=node_modules .` lists every content decision still to make:
-title, names and bios, final display face, print specs, Free Library entries, bibliography details,
+title, designer names, final display face, the interactive reading experience on /about,
 cover image, and the licence for arms that use no third-party art.

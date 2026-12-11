@@ -81,11 +81,12 @@ a:hover {
 
 /* ── Type roles ─────────────────────────────────────────── */
 
-/* Blackletter is display only, at large sizes, and never the only label:
-   every .display has real text in the accessible name or nearby. */
+/* The medieval face is display only, at large sizes, and never the only label:
+   every .display has real text in the accessible name or nearby.
+   It has one weight; 400 avoids a faux bold. */
 .display {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-variant-numeric: normal;
   letter-spacing: 0;
   line-height: 0.95;
@@ -95,7 +96,11 @@ a:hover {
 .display-2 { font-size: var(--step-5); }
 .display-3 { font-size: var(--step-4); }
 
-.heading-1 { font-size: var(--step-3); }
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  line-height: 1;
+}
 .heading-2 { font-size: var(--step-2); }
 .heading-3 { font-size: var(--step-1); }
 
@@ -110,9 +115,10 @@ a:hover {
   hyphens: manual;
 }
 
-/* Tiny, technical, tracked-out captions: the counterweight to the display face. */
+/* Small, tracked-out captions: the counterweight to the display face. */
 .caption {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
+  font-weight: 500;
   font-size: var(--step--2);
   line-height: 1.35;
   letter-spacing: var(--tracking-caption);
@@ -125,7 +131,7 @@ a:hover {
 }
 
 .ui {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
   font-size: var(--step--1);
   line-height: 1.4;
 }
@@ -177,6 +183,7 @@ a:hover {
 }
 
 .prose h2 {
+  font-family: var(--font-display);
   font-size: var(--step-2);
   margin-top: calc(var(--baseline) * 2);
 }

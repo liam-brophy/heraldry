@@ -2,7 +2,8 @@
 import { nav, site, url } from '../site';
 
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const isCurrent = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
 ---
 
 <header class="masthead page">
@@ -16,7 +17,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
         nav.map((item) => (
           <li>
             <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-              <span class="num" aria-hidden="true">{item.number}.</span> {item.label}
+              {item.label}
             </a>
           </li>
         ))
@@ -69,9 +70,5 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
   nav a:hover,
   nav a[aria-current='page'] {
     text-decoration-color: var(--vermilion);
-  }
-
-  .num {
-    color: var(--ink-soft);
   }
 </style>

@@ -14,12 +14,11 @@ export const site = {
   repo: 'https://github.com/liam-brophy/heraldry',
 };
 
+/** The whole site: three pages. */
 export const nav = [
-  { href: '/zine', label: 'The Zine', number: 1 },
-  { href: '/make', label: 'Make Your Arms', number: 2 },
-  { href: '/reading', label: 'Further Reading', number: 3 },
-  { href: '/free-library', label: 'Free Library of Philadelphia', number: 4 },
-  { href: '/about', label: 'About Us', number: 5 },
+  { href: '/', label: 'Home' },
+  { href: '/make', label: 'Make your arms' },
+  { href: '/about', label: 'About' },
 ] as const;
 
 /** Prefix a site path with the configured base (for GitHub Pages without a custom domain). */
