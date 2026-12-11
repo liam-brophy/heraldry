@@ -20,6 +20,7 @@
   import { RULE_EXPLANATION, tinctureWarnings } from '../../lib/heraldry/rules';
   import { renderArms } from '../../lib/heraldry/render';
   import { decodeArms, encodeArms, URL_PARAM } from '../../lib/heraldry/url-state';
+  import { randomArms } from '../../lib/heraldry/random';
   import { chargeLookup, parseChargeSvg, type ChargeEntry, type ChargeSymbol } from '../../lib/heraldry/charges';
   import { download, exportCredits, exportSvg, filenameFor, svgToPng } from '../../lib/heraldry/export';
   import { cantingSuggestions, type CantingEntry } from '../../lib/heraldry/canting';
@@ -148,6 +149,13 @@
     }
   }
 
+  /** Draw from the charges currently in the picker, so the licence filter is respected. */
+  function randomize() {
+    arms = randomArms(pickerCharges.map((c) => c.slug));
+    // The blazon is a live region and announces the new arms; clear any stale message.
+    status = '';
+  }
+
   function reset() {
     arms = structuredClone(DEFAULT_ARMS);
     status = 'Reset to the default arms.';
@@ -172,6 +180,7 @@
         <span class="visually-hidden">Blazon: </span><span class="blazon-text">{blazonText}</span>
       </p>
       <div class="actions">
+        <button type="button" class="button button--solid" onclick={randomize}>Randomize</button>
         <button type="button" class="button" onclick={() => copy(blazonText, 'Blazon')}>Copy blazon</button>
         <button type="button" class="button" onclick={() => copy(window.location.href, 'Link')}>Copy link</button>
         <button type="button" class="button" onclick={reset}>Reset</button>
@@ -623,7 +632,7 @@
     padding: 0.3rem 0.9rem;
     border: var(--rule);
     border-radius: 999px;
-    font-family: var(--font-mono);
+    font-family: var(--font-text);
     font-size: var(--step--1);
     cursor: pointer;
   }
