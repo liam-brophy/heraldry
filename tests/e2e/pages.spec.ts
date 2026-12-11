@@ -1,18 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = [
-  '/',
-  '/zine',
-  '/zine/01-what-heraldry-is',
-  '/zine/03-grammar-of-blazon',
-  '/make',
-  '/about',
-  '/reading',
-  '/free-library',
-  '/credits',
-  '/styleguide',
-];
+const pages = ['/', '/make', '/about'];
 
 for (const path of pages) {
   test(`${path} renders, without console errors or axe violations`, async ({ page }) => {
@@ -31,18 +20,29 @@ for (const path of pages) {
   });
 }
 
-test('every zine section is linked from the contents', async ({ page }) => {
-  await page.goto('/zine');
-  const links = page.locator('ol.toc a');
+test('the home page holds every zine section, linked from the contents', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('.contents a');
   await expect(links).toHaveCount(8);
+  await expect(page.locator('article.reading')).toHaveCount(8);
+  // Each contents link jumps to its section on the same page.
+  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) {
+    await expect(page.locator(`[id="${href.slice(1)}"]`)).toHaveCount(1);
+  }
+});
+
+test('the nav has exactly three pages', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page.locator('header nav a')).toHaveText(['Home', 'Make your arms', 'About']);
+  await expect(page.locator('header nav a[aria-current="page"]')).toHaveText('About');
 });
 
 test('glossary definitions stay hidden inside their popovers', async ({ page }) => {
-  await page.goto('/zine/03-grammar-of-blazon');
+  await page.goto('/#03-grammar-of-blazon');
   // Every piece of definition text must sit inside a popover. If the popover markup
   // broke the paragraph (e.g. a nested <p>), text would spill out into the prose.
   const leaked = await page.evaluate(() => {
-    const walker = document.createTreeWalker(document.querySelector('.prose')!, NodeFilter.SHOW_TEXT);
+    const walker = document.createTreeWalker(document.querySelector('[id="03-grammar-of-blazon"] .prose')!, NodeFilter.SHOW_TEXT);
     const out: string[] = [];
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       if (/named first in a blazon/.test(n.textContent ?? '') && !n.parentElement?.closest('.term-pop')) out.push(n.textContent!);
@@ -53,7 +53,7 @@ test('glossary definitions stay hidden inside their popovers', async ({ page }) 
 });
 
 test('glossary terms open a definition from the keyboard', async ({ page }) => {
-  await page.goto('/zine/03-grammar-of-blazon');
+  await page.goto('/#03-grammar-of-blazon');
   const term = page.locator('.term-trigger', { hasText: 'bend' }).first();
   await term.focus();
   await page.keyboard.press('Enter');
@@ -66,6 +66,6 @@ test('glossary terms open a definition from the keyboard', async ({ page }) => {
 
 test('credits list every charge in the manifest', async ({ page }) => {
   const manifest = (await import('../../src/data/charges.json', { with: { type: 'json' } })).default;
-  await page.goto('/credits');
-  await expect(page.locator('.list li')).toHaveCount(manifest.charges.length);
+  await page.goto('/make');
+  await expect(page.locator('#credits .list li')).toHaveCount(manifest.charges.length);
 });

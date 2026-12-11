@@ -10,11 +10,9 @@ import { site, url } from '../site';
 interface Props {
   title?: string;
   description?: string;
-  /** Hide the masthead (the home page draws its own cover). */
-  bare?: boolean;
 }
 
-const { title, description = site.subtitle, bare = false } = Astro.props;
+const { title, description = site.subtitle } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -35,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link ui" href="#main">Skip to content</a>
-    {!bare && <Nav />}
+    <Nav />
     <main id="main" tabindex="-1">
       <slot />
     </main>

@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob, file } from 'astro/loaders';
+import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /** One file per section/spread of the printed zine. */
@@ -39,32 +39,4 @@ const glossary = defineCollection({
   }),
 });
 
-const reading = defineCollection({
-  loader: file('src/data/reading.json'),
-  schema: z.object({
-    title: z.string(),
-    author: z.string(),
-    year: z.string(),
-    publisher: z.string(),
-    note: z.string(),
-    url: z.url().optional(),
-    kind: z.enum(['book', 'online', 'roll']),
-    todo: z.string().optional(),
-  }),
-});
-
-const flp = defineCollection({
-  loader: file('src/data/flp.json'),
-  schema: z.object({
-    title: z.string(),
-    kind: z.enum(['manuscript', 'visit', 'holdings', 'events']),
-    callNumber: z.string().optional(),
-    date: z.string().optional(),
-    description: z.string(),
-    url: z.url().optional(),
-    linkLabel: z.string().optional(),
-    todo: z.string().optional(),
-  }),
-});
-
-export const collections = { zine, glossary, reading, flp };
+export const collections = { zine, glossary };
